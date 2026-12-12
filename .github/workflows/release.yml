@@ -17,7 +17,7 @@ jobs:
       matrix:
         nif: ["2.15", "2.16", "2.17"]
         job:
-          - { target: aarch64-apple-darwin, os: macos-14 }
+          - { target: aarch64-apple-darwin, os: macos-15 }
           - { target: x86_64-apple-darwin, os: macos-15-intel }
           - { target: x86_64-unknown-linux-gnu, os: ubuntu-22.04 }
           - { target: aarch64-unknown-linux-gnu, os: ubuntu-22.04, use-cross: true }
@@ -40,15 +40,6 @@ jobs:
         with:
           toolchain: stable
           target: ${{ matrix.job.target }}
-
-      - name: Install Erlang and Elixir
-        uses: erlef/setup-beam@v1
-        with:
-          otp-version: "27.1"
-          elixir-version: "1.18.2"
-
-      - name: Install dependencies
-        run: mix deps.get
 
       - name: Build the project
         id: build-crate
@@ -115,8 +106,8 @@ jobs:
       - name: Set up Elixir
         uses: erlef/setup-beam@v1
         with:
-          elixir-version: '1.19.2'
-          otp-version: '28'
+          elixir-version: '1.20.0'
+          otp-version: '28.5'
           install-hex: false
           install-rebar: false
 
